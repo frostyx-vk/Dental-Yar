@@ -1,0 +1,7 @@
+[Unit]
+Description=Dental Yar database and uploads backup
+After=docker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+ExecStart=/opt/dentalyr/bin/scheduled-backup

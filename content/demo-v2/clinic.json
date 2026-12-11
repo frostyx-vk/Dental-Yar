@@ -1,0 +1,12 @@
+{
+  "name": "Dental Yar",
+  "tagline": "Стоматологическая клиника",
+  "phone": "+7 (000) 000-00-00",
+  "address": "г. Москва, Демонстрационная улица, 7",
+  "hours": "Пн–Пт: 09:00–20:00\nСб: 10:00–16:00\nВс: выходной",
+  "email": "hello@example.com",
+  "mapUrl": "https://yandex.ru/maps/?ll=37.617635%2C55.755814&pt=37.617635%2C55.755814%2Cpm2rdm&z=15",
+  "telegramUrl": "",
+  "whatsappUrl": "",
+  "vkUrl": ""
+}

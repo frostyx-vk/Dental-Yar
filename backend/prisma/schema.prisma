@@ -1,0 +1,214 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+}
+model Admin {
+  id           String    @id @default(uuid()) @db.Uuid
+  email        String    @unique
+  name         String
+  passwordHash String
+  sessions     Session[]
+  createdAt    DateTime  @default(now())
+}
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  tokenHash String   @unique
+  csrfToken String
+  adminId   String   @db.Uuid
+  admin     Admin    @relation(fields:[adminId], references:[id], onDelete:Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([expiresAt])
+}
+model Category {
+  id            String    @id @default(uuid()) @db.Uuid
+  slug          String    @unique
+  name          String
+  directionSlug String?
+  sortOrder     Int       @default(0)
+  published     Boolean   @default(true)
+  services      Service[]
+  direction     Direction? @relation(fields:[directionSlug],references:[id],onDelete:Restrict)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+model Service {
+  id           String   @id @default(uuid()) @db.Uuid
+  categoryId   String   @db.Uuid
+  category     Category @relation(fields:[categoryId], references:[id], onDelete:Restrict)
+  name         String
+  priceKopecks Int
+  unit         String   @default("за услугу")
+  prefix       String   @default("от")
+  sortOrder    Int      @default(0)
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  @@index([categoryId,sortOrder])
+}
+
+model Promotion {
+  id          String @id @default(uuid()) @db.Uuid
+  slug        String @unique
+  label       String
+  title       String
+  description String
+  cta         String @default("Условия акции")
+  directionId String
+  image       String @default("hero")
+  includes    String[]
+  sortOrder   Int @default(0)
+  published   Boolean @default(false)
+  slide       PromotionSlide?
+  direction   Direction @relation(fields:[directionId],references:[id],onDelete:Restrict)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+model PromotionSlide {
+  slot        Int @id
+  promotionId String @unique @db.Uuid
+  promotion   Promotion @relation(fields:[promotionId],references:[id],onDelete:Restrict)
+}
+
+model Specialist {
+  id              String @id @default(uuid()) @db.Uuid
+  slug            String @unique
+  stories         Story[]
+  reviews         Review[]
+  legacyKey       String? @unique
+  name            String
+  specialty       String
+  experienceYears Int
+  image           String
+  story           String
+  directionIds    String[]
+  focus           String[]
+  education       String[]
+  sortOrder       Int @default(100)
+  published       Boolean @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+model ContentBootstrap {
+  key String @id
+  initializedAt DateTime @default(now())
+}
+
+model Direction {
+ id String @id
+ slug String @unique
+ name String
+ title String
+ short String
+ intro String
+ icon String @default("tooth")
+ image String @default("chair")
+ services String[]
+ sortOrder Int @default(100)
+ published Boolean @default(false)
+ categories Category[]
+ promotions Promotion[]
+ stories Story[]
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+
+model Story {
+ id String @id @default(uuid()) @db.Uuid
+ slug String @unique
+ title String
+ cardTitle String
+ patient String
+ summary String
+ request String
+ result String
+ priorities String[]
+ image String @default("about")
+ hasComparison Boolean @default(false)
+ beforeImage String @default("before")
+ afterImage String @default("after")
+ doctorId String? @db.Uuid
+ doctor Specialist? @relation(fields:[doctorId],references:[id],onDelete:SetNull)
+ directionId String?
+ direction Direction? @relation(fields:[directionId],references:[id],onDelete:Restrict)
+ sortOrder Int @default(100)
+ published Boolean @default(false)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@index([doctorId])
+ @@index([directionId])
+}
+model Review {
+ id String @id @default(uuid()) @db.Uuid
+ author String
+ text String
+ doctorId String? @db.Uuid
+ doctor Specialist? @relation(fields:[doctorId],references:[id],onDelete:SetNull)
+ sortOrder Int @default(100)
+ published Boolean @default(false)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@index([doctorId])
+}
+
+model Media {
+ id String @id @default(uuid()) @db.Uuid
+ name String
+ kind String
+ mime String
+ bytes Int
+ width Int?
+ height Int?
+ storageKey String @unique
+ documents Document[]
+ createdAt DateTime @default(now())
+}
+model Document {
+ id String @id @default(uuid()) @db.Uuid
+ title String
+ description String
+ mediaId String @db.Uuid
+ media Media @relation(fields:[mediaId],references:[id],onDelete:Restrict)
+ sortOrder Int @default(100)
+ published Boolean @default(false)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@index([mediaId])
+}
+
+model Booking {
+ id String @id @default(uuid()) @db.Uuid
+ requestId String @unique @db.Uuid
+ payloadHash String
+ name String
+ phone String
+ comment String
+ sourcePath String
+ consentAt DateTime @default(now())
+ consentVersion String
+ status String @default("new")
+ notes String @default("")
+ version Int @default(0)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@index([phone,createdAt])
+ @@index([status,createdAt])
+}
+
+model ClinicSettings {
+ id String @id @default("clinic")
+ name String
+ tagline String
+ phone String
+ address String
+ hours String
+ email String @default("")
+ mapUrl String @default("")
+ telegramUrl String @default("")
+ whatsappUrl String @default("")
+ vkUrl String @default("")
+ version Int @default(0)
+ updatedAt DateTime @updatedAt
+}

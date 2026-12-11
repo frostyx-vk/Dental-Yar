@@ -1,0 +1,2 @@
+import type {PublicClinic} from '@dentalyr/contracts';
+export function ClinicLinks({clinic}:{clinic:PublicClinic}){const socials=[['Telegram',clinic.telegramUrl],['WhatsApp',clinic.whatsappUrl],['ВКонтакте',clinic.vkUrl]].filter(([,url])=>url);return <div className="clinic-links">{clinic.email&&<a href={'mailto:'+clinic.email}>{clinic.email}</a>}{socials.length>0&&<nav aria-label="Социальные сети клиники">{socials.map(([name,url])=><a key={name} href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</nav>}</div>}

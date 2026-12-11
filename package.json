@@ -1,0 +1,40 @@
+{
+  "name": "dental-yar",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "admin",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev/start.mjs",
+    "build": "npm run build -w @dentalyr/contracts && npm run build -w @dentalyr/api && npm run build -w @dentalyr/web && npm run build -w @dentalyr/admin",
+    "start": "npm run start --workspace=@dentalyr/web",
+    "typecheck": "npm run build -w @dentalyr/contracts && npm run typecheck --workspaces --if-present",
+    "test:e2e": "playwright test",
+    "dev:frontend": "npm run dev -w @dentalyr/web",
+    "dev:backend": "npm run dev -w @dentalyr/api",
+    "dev:admin": "npm run dev -w @dentalyr/admin",
+    "build:frontend": "npm run build -w @dentalyr/web",
+    "db:generate": "npm run db:generate -w @dentalyr/api",
+    "db:migrate": "npm run db:migrate -w @dentalyr/api",
+    "db:seed": "npm run db:seed -w @dentalyr/api",
+    "test:api": "node scripts/checks/api.mjs",
+    "setup:env": "node scripts/setup/env.mjs",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down",
+    "test:db": "node scripts/database/create-test-db.mjs",
+    "test:docker": "node scripts/checks/docker.mjs",
+    "content:demo": "node scripts/content/import-demo.mjs",
+    "test:e2e:isolated": "node scripts/checks/e2e-isolated.mjs",
+    "screenshots": "node scripts/checks/capture-preview.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0"
+  }
+}

@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily Dental Yar backup
+[Timer]
+OnCalendar=*-*-* 04:30:00 UTC
+RandomizedDelaySec=600
+Persistent=true
+[Install]
+WantedBy=timers.target

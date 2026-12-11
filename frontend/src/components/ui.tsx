@@ -1,0 +1,14 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowUpRight, ArrowRight, Sparkles, ShieldCheck, Plus, Smile, Check, type LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { asset } from '@/lib/content';
+export function Button({href,children,light=false,className=''}:{href:string;children:ReactNode;light?:boolean;className?:string}){return <Link href={href} className={`button ${light?'button-mint':''} ${className}`}>{children}<ArrowRight size={20} aria-hidden="true"/></Link>}
+export function Tag({children}:{children:ReactNode}){return <span className="tag">{children}</span>}
+export function Title({eyebrow,title,description,children,level=2}:{eyebrow:string;title:string;description?:string;children?:ReactNode;level?:1|2}){const Heading=level===1?'h1':'h2';return <div className="section-heading"><div><p className="eyebrow">{eyebrow}</p><Heading>{title}</Heading>{description&&<p className="lead">{description}</p>}</div>{children}</div>}
+export function Photo({name,alt,className='',priority=false}:{name:string;alt:string;className?:string;priority?:boolean}){return <div className={`photo ${className}`}><Image unoptimized={name.startsWith('media:')} src={asset(name)} alt={alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 650px" style={{objectFit:'cover'}} priority={priority}/></div>}
+export function DirectionIcon({name}:{name:string}){const icons:Record<string,LucideIcon>={spark:Sparkles,shield:ShieldCheck,plus:Plus,tooth:Smile};const Icon=icons[name]||Smile;return <Icon size={34} strokeWidth={1.4} aria-hidden="true"/>}
+export function Breadcrumbs({items}:{items:{label:string;href?:string}[]}){return <nav className="breadcrumbs" aria-label="Хлебные крошки"><Link href="/">Главная</Link>{items.map((i,n)=><span key={n}><span aria-hidden="true">/</span>{i.href?<Link href={i.href}>{i.label}</Link>:<span aria-current="page">{i.label}</span>}</span>)}</nav>}
+export function Hero({eyebrow,title,description,image='hero',dark=false,children}:{eyebrow:string;title:string;description:string;image?:string;dark?:boolean;children?:ReactNode}){return <section className={`split-hero ${dark?'dark':''}`}><div className="hero-copy"><Tag>{eyebrow}</Tag><h1>{title}</h1><p className="lead">{description}</p>{children}</div><Photo name={image} alt="Атмосфера стоматологической клиники" priority/></section>}
+export function Checklist({title,items,dark=false}:{title:string;items:string[];dark?:boolean}){return <div className={`panel ${dark?'dark':''}`}><h3>{title}</h3><ul className="checklist">{items.map(i=><li key={i}><Check size={20} aria-hidden="true"/>{i}</li>)}</ul></div>}
+export function ArrowLink({href,children}:{href:string;children:ReactNode}){return <Link className="arrow-link" href={href}>{children}<ArrowUpRight size={20} aria-hidden="true"/></Link>}

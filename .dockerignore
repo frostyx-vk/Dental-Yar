@@ -1,0 +1,21 @@
+node_modules
+**/node_modules
+**/.next
+.git
+.env*
+!.env.example
+test-results
+playwright-report
+outputs
+*.zip
+**/*.tsbuildinfo
+
+**/dist
+backups
+
+uploads/
+
+# Local state, backups and reports are never part of an image.
+var
+.DS_Store
+**/.DS_Store

@@ -1,0 +1,64 @@
+@font-face{font-family:Inter;src:url('/fonts/Inter.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+:root{--admin-bg:#f2f7f5;--admin-surface:#fff;--admin-ink:#102d32;--admin-muted:#56747b;--admin-line:#dce8e3;--admin-tint:#e8f3ee;--admin-mint:#c5f1db;--admin-glass:rgba(255,255,255,.86);--admin-shadow:0 12px 38px #102d3208;--admin-danger:#b64350}
+body{margin:0;background:var(--admin-bg);color:var(--admin-ink);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}#root{min-height:100vh}::selection{background:#c5f1db;color:#102d32}
+a:focus-visible,button:focus-visible{outline:3px solid #128d93;outline-offset:3px}
+.dental-admin{background:var(--admin-bg)}
+.dental-admin .RaLayout-content{padding:20px 28px 36px;background:radial-gradient(ellipse at 100% 0%,#c5f1db16,transparent 55%),var(--admin-bg);min-width:0}
+.dental-admin .RaAppBar-root{color:var(--admin-ink);background:var(--admin-glass);border-bottom:1px solid var(--admin-line);box-shadow:0 4px 24px #102d3205;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.dental-admin .RaAppBar-toolbar{min-height:56px}
+.dental-admin .RaAppBar-title{font-size:17px;font-weight:600;letter-spacing:-.025em}
+.dental-admin .RaSidebar-root{background:var(--admin-surface);border-right:1px solid var(--admin-line)}
+.dental-admin .RaMenu-root{padding:16px 8px}
+.dental-admin .RaMenuItemLink-root{margin:3px 0;padding:11px 14px;border-radius:13px;min-height:44px;color:var(--admin-muted);font-size:13px;transition:background-color .15s,color .15s}
+.dental-admin .RaMenuItemLink-root .MuiListItemIcon-root{min-width:34px;color:var(--admin-muted)}
+.dental-admin .RaMenuItemLink-root:hover{background:var(--admin-tint);color:var(--admin-ink)}
+.dental-admin .RaMenuItemLink-root.RaMenuItemLink-active{background:var(--admin-mint);color:var(--admin-ink);font-weight:600}
+.dental-admin .RaMenuItemLink-active .MuiListItemIcon-root{color:var(--admin-ink)}
+.dental-admin .RaList-actions{padding:0 0 14px;align-items:center}
+.dental-admin .RaList-main>.MuiPaper-root,.dental-admin .RaEdit-main>.MuiPaper-root,.dental-admin .RaCreate-main>.MuiPaper-root{border:1px solid var(--admin-line);border-radius:20px;background:var(--admin-surface);box-shadow:var(--admin-shadow)}
+.dental-admin .RaSimpleForm-root>.MuiCardContent-root,.dental-admin .RaTabbedForm-form{padding:24px}
+.dental-admin .MuiFormControl-root{margin-top:10px;margin-bottom:14px}
+.dental-admin .MuiFormLabel-root,.dental-admin .MuiFormHelperText-root{font-family:Inter,Arial,sans-serif}
+.dental-admin .MuiInputBase-root{font-family:Inter,Arial,sans-serif}
+.dental-admin .RaDatagrid-rowCell{vertical-align:middle}
+.dental-admin .RaDatagrid-row:hover{background:var(--admin-tint)}
+.dental-admin .RaDatagrid-headerCell{white-space:nowrap}
+.dental-admin .RaDatagrid-root{border-radius:20px}
+.dental-admin .RaDatagrid-row:last-child td{border-bottom:0}
+.dental-admin .MuiTablePagination-root{border-top:1px solid var(--admin-line);color:var(--admin-muted)}
+.dental-admin .MuiLink-root{color:inherit;text-underline-offset:3px}
+.dental-admin .RaToolbar-root{gap:12px}
+.dental-admin .RaDeleteButton-root{color:var(--admin-danger)}
+.dental-admin .MuiCardContent-root>.MuiTypography-h4{color:var(--admin-ink);font-family:Inter,Arial,sans-serif;font-size:clamp(25px,3vw,34px);font-weight:500;letter-spacing:-.045em}
+.dental-admin .MuiCardContent-root>.MuiTypography-body1{color:var(--admin-muted);line-height:1.8;max-width:900px}
+.dental-admin .MuiCard-root{background:var(--admin-surface);color:var(--admin-ink)}
+.RaLogin-root{background:radial-gradient(ellipse at 15% 15%,#c5f1db80,transparent 45%),radial-gradient(ellipse at 90% 85%,#096b7314,transparent 40%),var(--admin-bg)!important}
+.RaLogin-root .RaLogin-card{border-radius:28px;border:1px solid var(--admin-line);box-shadow:0 24px 90px #102d3210;background:var(--admin-glass);backdrop-filter:blur(24px)}
+.RaLogin-root .RaLogin-icon{background:var(--admin-mint);color:var(--admin-ink)}
+.RaLogin-root .MuiButton-root{margin-block:16px}
+.MuiPopover-paper{border:1px solid var(--admin-line)}
+@media(max-width:900px){.dental-admin .RaLayout-content{padding:14px 16px 28px}}
+@media(max-width:600px){.dental-admin .RaLayout-content{padding:10px 10px 24px}.dental-admin .RaSimpleForm-root>.MuiCardContent-root,.dental-admin .RaTabbedForm-form{padding:18px 14px}.dental-admin .RaAppBar-title{font-size:15px}.dental-admin .RaList-main>.MuiPaper-root,.dental-admin .RaEdit-main>.MuiPaper-root,.dental-admin .RaCreate-main>.MuiPaper-root{border-radius:16px}.RaLogin-root .RaLogin-card{margin-inline:16px;max-width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){.dental-admin .RaMenuItemLink-root{transition:none}}
+
+/* Stable React Admin slots, with enough specificity to override its layout defaults. */
+.dental-admin.dental-admin{min-width:0}
+.dental-admin.dental-admin .RaLayout-content{padding:20px 28px 36px;min-width:0}
+.dental-admin .RaSidebar-docked{background:var(--admin-surface);border-right:1px solid var(--admin-line)}
+.dental-admin .RaMenu-open{padding:14px 10px;box-sizing:border-box}
+.dental-admin .RaMenu-closed{padding:14px 4px;box-sizing:border-box}
+.dental-admin .RaDatagrid-headerCell.RaDatagrid-headerCell{background:var(--admin-tint);color:var(--admin-muted)}
+.dental-admin .RaList-main{min-width:0}
+.dental-admin .RaList-content.RaList-content{overflow-x:auto}
+@media(max-width:900px){.dental-admin.dental-admin .RaLayout-content{padding:14px 16px 28px}}
+@media(max-width:600px){.dental-admin.dental-admin .RaLayout-content{padding:10px 10px 24px}}
+
+.admin-brand{display:inline-flex;align-items:center;margin:0 12px;flex-shrink:0}
+.admin-brand-full{display:block;width:130px;height:34px;object-fit:contain}
+.admin-brand-compact{display:none;width:30px;height:30px}
+.RaLogin-root .RaLogin-icon{width:64px;height:64px;background:transparent}
+.admin-login-emblem{width:60px;height:60px;display:block}
+.admin-login-brand{padding:0 24px 4px;text-align:center}
+.admin-login-brand>img{display:block;width:215px;height:56px;object-fit:contain;margin:0 auto}
+.admin-login-brand p{margin:8px 0 0;font-size:12px;letter-spacing:.02em;color:var(--admin-muted)}
+@media(max-width:600px){.admin-brand{margin-inline:6px}.admin-brand-full{display:none}.admin-brand-compact{display:block}}

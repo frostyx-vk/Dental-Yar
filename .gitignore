@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+playwright-report/
+test-results/
+outputs/
+backend/dist/
+admin/dist/
+packages/*/dist/
+backend/src/generated/
+backups/
+
+uploads/
+
+# Local state and reports; only the directory guide is versioned.
+/var/*
+!/var/README.md

@@ -1,0 +1,3 @@
+# Compatibility override. PostgreSQL is now included in compose.yaml.
+# Use docker compose up -d db for local development.
+services: {}

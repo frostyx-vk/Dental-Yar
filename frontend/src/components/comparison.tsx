@@ -1,0 +1,5 @@
+'use client';
+import { useState } from 'react';
+import Image from 'next/image';
+import {asset} from '@/lib/content';
+export function Comparison({before="before",after="after"}:{before?:string;after?:string}){const [value,setValue]=useState(50);return <div className="comparison-wrap"><div className="comparison"><Image unoptimized={after.startsWith('media:')} src={asset(after)} alt="Пример результата после лечения" fill sizes="(max-width: 800px) 100vw, 1200px" style={{objectFit:'cover'}}/><div className="comparison-before" style={{clipPath:`inset(0 ${100-value}% 0 0)`}}><Image unoptimized={before.startsWith('media:')} src={asset(before)} alt="Пример улыбки до лечения" fill sizes="(max-width: 800px) 100vw, 1200px" style={{objectFit:'cover'}}/></div><div className="comparison-divider" style={{left:value+'%'}}><span>↔</span></div><span className="comparison-label before-label">До</span><span className="comparison-label after-label">После</span></div><label className="comparison-range">Сравнить до и после<input type="range" min="0" max="100" value={value} onChange={e=>setValue(Number(e.target.value))} aria-label="Сравнить до и после"/></label></div>}
